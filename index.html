@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23F6D6C1'/%3E%3Cstop offset='1' stop-color='%23DD7A5C'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Cg transform='translate(32 30) scale(1.25) translate(-28 -26)' stroke='%23FDF8F3' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M28 26 L15 13 M28 26 L13 32 M28 26 L34 39 M28 26 L44 22 M28 26 L33 10 M28 26 L18 38 M28 26 L12 22 M28 26 L26 41 M28 26 L40 36 M28 26 L43 31 M28 26 L41 12 M28 26 L23 11'/%3E%3Cpath d='M30 29c5 5.5 8 11 9 17' fill='none'/%3E%3C/g%3E%3C/svg%3E" />
+<title>Поддержка — Tiva</title>
+<meta name="description" content="Страница поддержки приложения Tiva — приватного трекера цикла. Support page for Tiva." />
+<style>
+  :root {
+    color-scheme: light;
+    /* Палитра взята из DesignSystem/Tokens.swift приложения. */
+    --canvas: #FBF6F1;
+    --surface: #FFFFFF;
+    --surface-warm: #F6EDE5;
+    --hairline: #EFE5DC;
+    --divider: #F4EBE3;
+    --primary: #E08364;
+    --accent: #D2705E;
+    --chip: #FCEDE4;
+    --ink: #2E2723;
+    --ink2: #7C6E66;
+    --ink3: #B5A79C;
+    --sage: #9BAE83;
+    --shadow: 0 18px 40px rgba(90, 62, 48, 0.08);
+    --blob-warm: #F7C6A6;
+    --blob-coral: #F2AFA0;
+    --blob-sage: #DCE3C6;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--canvas);
+    color: var(--ink);
+    line-height: 1.55;
+    letter-spacing: -0.01em;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Три градиентных пятна за содержимым — как ambient-фон в приложении. */
+  .ambient {
+    position: fixed;
+    inset: -20vmax;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(70px);
+    opacity: 0.5;
+    will-change: transform;
+  }
+  .blob-1 {
+    width: 46vmax; height: 46vmax;
+    background: var(--blob-warm);
+    top: 12vmax; left: 8vmax;
+    animation: drift-1 22s ease-in-out infinite;
+  }
+  .blob-2 {
+    width: 38vmax; height: 38vmax;
+    background: var(--blob-coral);
+    top: 6vmax; right: 6vmax;
+    opacity: 0.4;
+    animation: drift-2 27s ease-in-out infinite;
+  }
+  .blob-3 {
+    width: 42vmax; height: 42vmax;
+    background: var(--blob-sage);
+    bottom: 10vmax; left: 22vmax;
+    opacity: 0.38;
+    animation: drift-3 31s ease-in-out infinite;
+  }
+  @keyframes drift-1 {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(4vmax, 3vmax, 0); }
+  }
+  @keyframes drift-2 {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(-3vmax, 4vmax, 0); }
+  }
+  @keyframes drift-3 {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(3vmax, -3vmax, 0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .blob { animation: none; }
+  }
+
+  .wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 660px;
+    margin: 0 auto;
+    padding: 56px 22px 88px;
+  }
+
+  header.head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 26px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .mark {
+    width: 46px;
+    height: 46px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #F6D6C1 0%, #E9A184 45%, #DD7A5C 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 22px rgba(210, 112, 94, 0.28);
+    flex-shrink: 0;
+  }
+  .mark svg { display: block; }
+  .brand-text { display: flex; flex-direction: column; }
+  .brand-name {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .brand-sub {
+    font-size: 13px;
+    color: var(--ink2);
+  }
+
+  .lang {
+    display: inline-flex;
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: 999px;
+    padding: 3px;
+    flex-shrink: 0;
+  }
+  .lang button {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink2);
+    padding: 5px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .lang button[aria-pressed="true"] {
+    background: var(--chip);
+    color: var(--accent);
+  }
+  .lang button:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  h1 {
+    font-size: 34px;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    margin: 0 0 12px;
+  }
+  .lede {
+    font-size: 17px;
+    color: var(--ink2);
+    margin: 0 0 34px;
+    max-width: 54ch;
+  }
+
+  section {
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+    padding: 26px;
+    margin-bottom: 18px;
+  }
+  section h2 {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    font-weight: 700;
+    color: var(--ink3);
+    margin: 0 0 16px;
+  }
+
+  .contact-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .mail-icon {
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    background: var(--chip);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .mail-icon svg { display: block; }
+  .contact-row a {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--ink);
+    text-decoration: none;
+    word-break: break-word;
+  }
+  .contact-row a:hover { color: var(--accent); }
+  .note {
+    margin: 16px 0 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--divider);
+    font-size: 14.5px;
+    color: var(--ink2);
+  }
+  .note ul {
+    margin: 8px 0 0;
+    padding-left: 18px;
+  }
+  .note li { margin-bottom: 3px; }
+
+  section p { margin: 0; font-size: 15.5px; color: var(--ink2); }
+  section p + p { margin-top: 10px; }
+
+  .faq-item + .faq-item {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--divider);
+  }
+  .faq-item h3 {
+    font-size: 16px;
+    font-weight: 650;
+    letter-spacing: -0.015em;
+    margin: 0 0 6px;
+  }
+  .faq-item p { font-size: 15.5px; }
+
+  .callout {
+    background: #FDF1EA;
+    border: 1px solid #F6DFD1;
+    box-shadow: none;
+  }
+  .callout h2 { color: var(--accent); }
+  .callout p { color: #6B564C; }
+
+  a { color: var(--accent); }
+  strong { color: var(--ink); font-weight: 650; }
+
+  footer {
+    text-align: center;
+    font-size: 13px;
+    color: var(--ink3);
+    margin-top: 40px;
+  }
+
+  @media (max-width: 480px) {
+    .wrap { padding: 36px 18px 72px; }
+    h1 { font-size: 28px; }
+    section { padding: 22px 20px; border-radius: 20px; }
+  }
+</style>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+    <span class="blob blob-3"></span>
+  </div>
+
+  <div class="wrap">
+    <header class="head">
+      <div class="brand">
+        <span class="mark" aria-hidden="true">
+          <!-- Пушинка одуванчика: та же геометрия, что в DandelionGeometry приложения,
+               смещённая и увеличенная под квадратную плашку. -->
+          <svg width="34" height="34" viewBox="0 0 64 64" fill="none">
+            <g transform="translate(32 30) scale(1.25) translate(-28 -26)">
+              <g stroke="#FDF8F3" stroke-width="1.75" stroke-linecap="round">
+                <path d="M28 26 L15 13 M28 26 L13 32 M28 26 L34 39 M28 26 L44 22 M28 26 L33 10 M28 26 L18 38 M28 26 L12 22 M28 26 L26 41 M28 26 L40 36 M28 26 L43 31 M28 26 L41 12 M28 26 L23 11"/>
+                <path d="M30 29c5 5.5 8 11 9 17" fill="none"/>
+              </g>
+              <g fill="#FDF8F3">
+                <circle cx="14.4" cy="12.4" r="2.4"/><circle cx="12.2" cy="32.4" r="2.4"/>
+                <circle cx="34.6" cy="40" r="2.4"/><circle cx="44.9" cy="21.5" r="2.4"/>
+                <circle cx="33.4" cy="9.2" r="2.4"/><circle cx="17.3" cy="38.9" r="2.4"/>
+                <circle cx="11.2" cy="21.6" r="2.4"/><circle cx="25.6" cy="42.1" r="2.4"/>
+                <circle cx="40.9" cy="36.8" r="2.4"/><circle cx="44" cy="30.7" r="2.4"/>
+                <circle cx="41.8" cy="11.3" r="2.4"/><circle cx="22.4" cy="10.3" r="2.4"/>
+              </g>
+            </g>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Tiva</span>
+          <span class="brand-sub" data-t="brandSub">Поддержка приложения</span>
+        </span>
+      </div>
+
+      <div class="lang" role="group" aria-label="Язык / Language">
+        <button type="button" data-lang="ru" aria-pressed="true">RU</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </header>
+
+    <main>
+      <h1 data-t="h1">Поддержка</h1>
+      <p class="lede" data-t="lede">
+        Это страница поддержки Tiva — приватного трекера цикла. Если что-то работает не так,
+        появился вопрос или есть идея, чего в приложении не хватает, напишите нам.
+      </p>
+
+      <section>
+        <h2 data-t="contactTitle">Связаться</h2>
+        <div class="contact-row">
+          <span class="mail-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <rect x="2.5" y="4.5" width="19" height="15" rx="3" stroke="#D2705E" stroke-width="1.7"/>
+              <path d="M4 7l8 6 8-6" stroke="#D2705E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <a id="mailto" href="mailto:lifeosapp@yandex.com?subject=Tiva%20%E2%80%94%20%D0%BE%D0%B1%D1%80%D0%B0%D1%89%D0%B5%D0%BD%D0%B8%D0%B5">lifeosapp@yandex.com</a>
+        </div>
+        <div class="note">
+          <span data-t="noteIntro">Чтобы разобраться быстрее, приложите к письму:</span>
+          <ul>
+            <li data-t="note1">модель iPhone и версию iOS;</li>
+            <li data-t="note2">версию Tiva (экран «Приватность», внизу);</li>
+            <li data-t="note3">скриншот или описание того, что происходит.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2 data-t="responseTitle">Время ответа</h2>
+        <p data-t="responseText">Мы отвечаем на все обращения в течение 48 часов в рабочие дни.</p>
+      </section>
+
+      <section>
+        <h2 data-t="faqTitle">Частые вопросы</h2>
+
+        <div class="faq-item">
+          <h3 data-t="q1">Приложение вылетает или зависает</h3>
+          <p data-t="a1">
+            Сначала проверьте, что установлена последняя версия из App Store, и перезапустите приложение.
+            Если не помогло — напишите нам, указав модель устройства, версию iOS и что именно вы делали
+            перед вылетом.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3 data-t="q2">Как перенести записи на новый телефон?</h3>
+          <p data-t="a2">
+            У Tiva нет аккаунта и нет сервера: записи хранятся только на устройстве и никуда не
+            отправляются. Поэтому переносить их нужно вручную — экран <strong>«Приватность» → «Экспорт
+            данных»</strong> сохранит всю историю в файл JSON, который затем импортируется на новом
+            телефоне. Сделайте экспорт заранее: после удаления приложения восстановить данные неоткуда.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3 data-t="q3">Прогноз не совпадает с тем, что происходит</h3>
+          <p data-t="a3">
+            Прогноз строится по вашим же записям и уточняется с каждым новым циклом: по двум циклам
+            он честно широкий, по году данных — узкий. Записанное вами всегда важнее прогноза, поэтому
+            просто отметьте фактический день — модель подстроится сама.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3 data-t="q4">Как удалить все данные?</h3>
+          <p data-t="a4">
+            Экран <strong>«Приватность» → «Удалить все данные»</strong>. Стираются записи, настройки и
+            ключ шифрования — безвозвратно и полностью, копии нет ни на каком сервере. Удаление
+            приложения с устройства даёт тот же результат.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3 data-t="q5">Не переносятся данные из Flo или Clue</h3>
+          <p data-t="a5">
+            Импорт понимает выгрузки Flo (JSON) и Clue (CSV), но эти сервисы меняют формат от версии к
+            версии. Если приложение сообщило, что часть строк разобрать не удалось, пришлите нам файл
+            выгрузки — мы поправим разбор. Файл никуда не загружается, всё разбирается на устройстве.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3 data-t="q6">Я нашёл(ла) ошибку или хочу предложить функцию</h3>
+          <p data-t="a6">
+            Напишите нам как можно подробнее — что ожидали увидеть и что увидели, со скриншотами, если
+            это возможно. Предложения мы читаем все: приложение развивается по обратной связи.
+          </p>
+        </div>
+      </section>
+
+      <section class="callout">
+        <h2 data-t="medTitle">Важно</h2>
+        <p data-t="medText">
+          Tiva не ставит диагнозов и не заменяет консультацию врача. Прогнозы и подсказки в приложении
+          носят справочный характер; при тревожных симптомах обращайтесь к специалисту. Приложение не
+          является средством контрацепции.
+        </p>
+      </section>
+
+      <section>
+        <h2 data-t="legalTitle">Документы</h2>
+        <p data-t="legalText">
+          Пользовательское соглашение, политика конфиденциальности и согласие на обработку персональных
+          данных доступны прямо в приложении: экран <strong>«Приватность» → «Документы»</strong>. Там же
+          указаны версия и дата принятого вами согласия.
+        </p>
+      </section>
+    </main>
+
+    <footer>&copy; <span id="year"></span> Tiva</footer>
+  </div>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  var EN = {
+    brandSub: 'App support',
+    h1: 'Support',
+    lede: 'This is the support page for Tiva, a private cycle tracker. If something is not working, ' +
+          'you have a question, or you are missing a feature, we would love to hear from you.',
+    contactTitle: 'Contact',
+    noteIntro: 'To help us sort it out faster, please include:',
+    note1: 'your iPhone model and iOS version;',
+    note2: 'your Tiva version (Privacy screen, at the bottom);',
+    note3: 'a screenshot or a description of what happens.',
+    responseTitle: 'Response time',
+    responseText: 'We aim to respond to all inquiries within 48 business hours.',
+    faqTitle: 'Frequently asked questions',
+    q1: 'The app crashes or freezes',
+    a1: 'First make sure you are running the latest version from the App Store and restart the app. ' +
+        'If the problem persists, write to us with your device model, iOS version, and what you were ' +
+        'doing right before the crash.',
+    q2: 'How do I move my entries to a new phone?',
+    a2: 'Tiva has no account and no server: your entries live on the device only and are never sent ' +
+        'anywhere. So the transfer is manual — <strong>Privacy → Export data</strong> saves your whole ' +
+        'history as a JSON file, which you then import on the new phone. Export before you switch: once ' +
+        'the app is deleted there is nowhere to restore from.',
+    q3: 'The forecast does not match what is happening',
+    a3: 'The forecast is built from your own entries and sharpens with every new cycle: with two cycles ' +
+        'it is honestly wide, with a year of data it narrows. What you log always outweighs the ' +
+        'prediction, so just mark the actual day — the model will adjust itself.',
+    q4: 'How do I delete all my data?',
+    a4: '<strong>Privacy → Delete all data</strong>. Entries, settings, and the encryption key are ' +
+        'erased permanently — there is no copy on any server. Deleting the app from your device has the ' +
+        'same effect.',
+    q5: 'My Flo or Clue data will not import',
+    a5: 'The importer reads Flo (JSON) and Clue (CSV) exports, but those services change their format ' +
+        'between versions. If the app reported rows it could not parse, send us the export file and we ' +
+        'will fix the parser. The file is never uploaded — everything is parsed on your device.',
+    q6: 'I found a bug or want to suggest a feature',
+    a6: 'Write to us with as much detail as you can — what you expected and what you got, with ' +
+        'screenshots if possible. We read every suggestion: the app grows from this feedback.',
+    medTitle: 'Important',
+    medText: 'Tiva does not diagnose and is not a substitute for medical advice. Forecasts and hints in ' +
+             'the app are informational; if something worries you, see a clinician. The app is not a ' +
+             'method of contraception.',
+    legalTitle: 'Documents',
+    legalText: 'The terms of use, the privacy policy, and the personal-data consent are available inside ' +
+               'the app: <strong>Privacy → Documents</strong>. The same screen shows the version and date ' +
+               'of the consent you accepted.'
+  };
+
+  var RU = {};
+  document.querySelectorAll('[data-t]').forEach(function (el) {
+    RU[el.dataset.t] = el.innerHTML;
+  });
+
+  var SUBJECT = {
+    ru: 'mailto:lifeosapp@yandex.com?subject=' + encodeURIComponent('Tiva — обращение'),
+    en: 'mailto:lifeosapp@yandex.com?subject=' + encodeURIComponent('Tiva — support request')
+  };
+
+  var TITLE = { ru: 'Поддержка — Tiva', en: 'Support — Tiva' };
+
+  function setLang(lang) {
+    var dict = lang === 'en' ? EN : RU;
+    document.querySelectorAll('[data-t]').forEach(function (el) {
+      if (dict[el.dataset.t]) el.innerHTML = dict[el.dataset.t];
+    });
+    document.documentElement.lang = lang;
+    document.title = TITLE[lang];
+    document.getElementById('mailto').href = SUBJECT[lang];
+    document.querySelectorAll('.lang button').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
+    });
+  }
+
+  document.querySelectorAll('.lang button').forEach(function (b) {
+    b.addEventListener('click', function () { setLang(b.dataset.lang); });
+  });
+
+  // Русский по умолчанию, но браузеру с другим языком сразу показываем английский.
+  if (!(navigator.language || '').toLowerCase().startsWith('ru')) setLang('en');
+</script>
+</body>
+</html>
